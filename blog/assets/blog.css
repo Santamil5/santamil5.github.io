@@ -90,3 +90,31 @@ p>.btn-amz:only-child{font-size:1rem;padding:10px 20px;margin:4px 0}
  .scroll-hint{display:block}
  .blog-hero{padding-top:30px}
 }
+
+/* Table fix (Dec 2026): show the full comparison table on desktop/laptop, stacked cards on narrow screens */
+.table-note{font-size:.82rem;color:var(--muted);margin:-6px 0 10px}
+@media (min-width: 820px){
+ .table-wrap{position:relative;left:50%;transform:translateX(-50%);width:min(calc(100vw - 48px),1120px);overflow-x:auto}
+ table{min-width:0;font-size:.86rem}
+ th,td{padding:8px 7px;overflow-wrap:break-word}
+ thead th{white-space:normal;font-size:.74rem;letter-spacing:.02em;vertical-align:bottom}
+ td .btn-amz{font-size:.8rem;padding:5px 10px}
+}
+@media (max-width: 819px){
+ .table-wrap{overflow:visible;border:0;background:transparent;border-radius:0}
+ table{display:block;min-width:0;font-size:.92rem}
+ table caption{display:block;padding:0 2px 8px}
+ table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ table tbody{display:block}
+ table tbody tr{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;overflow:hidden}
+ table tbody tr:nth-child(even){background:var(--card)}
+ table td{display:block;border-bottom:0;padding:6px 12px;overflow-wrap:break-word}
+ table td[data-label]::before{content:attr(data-label);display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+ table td:first-child{grid-column:1/-1;background:#f0f2f9;font-weight:700;padding:9px 12px}
+ table td:first-child::before{display:none}
+ table td.cell-link{grid-column:1/-1;padding-bottom:12px}
+ table td.cell-link::before{display:none}
+ table.cols-3 td.cell-link{grid-column:auto;padding-bottom:10px}
+ .scroll-hint{display:none}
+ .btn-amz{white-space:normal;text-align:center;max-width:100%}
+}
